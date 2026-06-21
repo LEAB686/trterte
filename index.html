@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Modificado el título de la pestaña -->
+  <title>Sea Mantra Cow</title>
+  <meta name="description" content="Reclamá tu bono de bienvenida 100%. Atención personalizada por WhatsApp.">
+  
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: white;
+    }
+    .container {
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      background: rgba(20, 20, 20, 0.95);
+      border: 2px solid #f1c40f;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 0 25px rgba(241, 196, 15, 0.4);
+    }
+    /* Estilos modificados para que la imagen de la vaca actúe como fondo del bloque principal */
+    .hero-img-box {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      background-image: url('https://images.unsplash.com/photo-1545417937-2fb0784b8d78?q=80&w=600&auto=format&fit=crop'); /* Imagen representativa de vaca en paisaje costero/playa */
+      background-size: cover;
+      background-position: center;
+      border: 1px solid #f1c40f;
+      padding: 30px 15px;
+      box-sizing: border-box;
+      animation: shine 3s infinite alternate;
+    }
+    @keyframes shine {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.1) drop-shadow(0 0 8px #f1c40f); }
+    }
+    h2 {
+      margin: 0 0 10px 0;
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 32px;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    }
+    .subtitle {
+      font-size: 18px;
+      color: #fff;
+      margin: 0 0 25px 0;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+    .info-box-text {
+      font-size: 16px;
+      color: #fff;
+      margin: 0 0 10px 0;
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid #333;
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      background: rgba(40, 40, 40, 0.9);
+      color: #fff;
+    }
+    input:focus {
+      border-color: #f1c40f;
+    }
+    .btn-wa {
+      width: 100%;
+      padding: 15px;
+      background: #2ecc71;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: 0.3s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .btn-wa:hover {
+      background: #27ae60;
+      transform: scale(1.02);
+    }
+  </style>
+
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '887455550280201');
+    fbq('track', 'PageView');
+  </script>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- Todo el bloque de contenido se estructuró dentro del fondo visual -->
+  <div class="hero-img-box">
+    
+    <!-- Textos actualizados según diseño -->
+    <h2>GOOD LOOCK </h2>
+    <p class="subtitle">ACCEDEE A TU BONO DEL 100</p>
+    
+    <p class="info-box-text">ACCEDE AL BONO:</p>
+
+    <!-- Input con el placeholder "srg" -->
+    <input id="nombreCliente" type="text" placeholder="srg" required>
+    
+    <!-- Botón modificado con el texto "OBTENLO AHORA" -->
+    <button onclick="irAWhatsApp()" class="btn-wa">
+      OBTENLO AHORA
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+function irAWhatsApp() {
+  const inputNombre = document.getElementById("nombreCliente");
+  const nombre = inputNombre.value.trim();
+  
+  if (nombre === "") {
+    alert("Por favor, completá el campo para continuar.");
+    inputNombre.focus();
+    return;
+  }
+
+  fbq('track', 'Lead', {
+    content_name: 'Registro Sea Mantra Cow',
+    value: 1.0,
+    currency: 'USD'
+  });
+
+  // Mensaje adaptado para el flujo de WhatsApp
+  const mensaje = `¡Hola! Código: ${nombre}. Vengo por la promo de Sea Mantra Cow (Georgia eats Toto).`;
+  const url = "https://wa.me/5492235337483?text=" + encodeURIComponent(mensaje);
+
+  setTimeout(function(){
+    window.location.href = url;
+  }, 400);
+}
+</script>
+
+</body>
+</html>
